@@ -1,0 +1,200 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color: #e8e8e8;
+  background: #464646;
+  user-select: none;
+  overflow: hidden;
+}
+
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* ---------- Toolbar ---------- */
+#toolbar {
+  display: flex;
+  align-items: center;
+  background: #2b2b2b;
+  border-bottom: 1px solid #1a1a1a;
+  padding: 6px 10px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.tb-group { display: flex; align-items: center; gap: 4px; }
+.tb-sep { width: 1px; height: 24px; background: #545454; margin: 0 4px; }
+.tb-spacer { flex: 1; }
+
+#toolbar button {
+  background: #3d3d3d;
+  border: 1px solid #545454;
+  color: #e8e8e8;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#toolbar button:hover { background: #4a4a4a; }
+#toolbar button:active { background: #555; }
+#toolbar button.active {
+  background: #1473e6;
+  border-color: #1473e6;
+  color: #fff;
+}
+#toolbar button:disabled { opacity: 0.4; cursor: default; }
+
+#style-controls input[type="color"] {
+  width: 30px; height: 26px; border: none; background: none; padding: 0; cursor: pointer;
+}
+#style-controls input[type="range"] { width: 90px; }
+#style-size-label { width: 22px; text-align: center; color: #ccc; }
+
+#zoom-label { width: 44px; text-align: center; color: #ccc; }
+
+/* ---------- Main area ---------- */
+#main-area { flex: 1; display: flex; min-height: 0; }
+
+#sidebar {
+  width: 170px;
+  background: #383838;
+  border-right: 1px solid #262626;
+  overflow-y: auto;
+  flex-shrink: 0;
+  padding: 10px 8px;
+}
+#thumb-list { display: flex; flex-direction: column; gap: 10px; }
+.thumb {
+  position: relative;
+  background: #2b2b2b;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px;
+}
+.thumb.active { border-color: #1473e6; }
+.thumb.drag-over { border-color: #7fbfff; }
+.thumb canvas { width: 100%; height: auto; display: block; box-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+.thumb-label { font-size: 11px; color: #bbb; margin-top: 4px; }
+
+#viewer-wrap {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: #525252;
+  display: flex;
+  justify-content: center;
+}
+#viewer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 24px 120px 24px;
+}
+.page-container {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.page-container canvas.page-canvas { display: block; }
+.page-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  overflow: hidden;
+}
+.page-label {
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #ddd;
+  font-size: 11px;
+}
+
+#empty-state {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #bbb;
+}
+#empty-state .empty-icon { font-size: 64px; margin-bottom: 12px; }
+#empty-state button {
+  margin-top: 14px;
+  background: #1473e6;
+  border: none;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#viewer:not(:empty) ~ #empty-state,
+body.has-doc #empty-state { display: none; }
+
+#props-panel {
+  width: 220px;
+  background: #383838;
+  border-left: 1px solid #262626;
+  padding: 12px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+#props-panel.hidden { display: none; }
+#props-panel h3 { margin: 0 0 10px 0; font-size: 13px; color: #ccc; }
+#props-content label { display: block; margin-top: 8px; color: #bbb; font-size: 11px; }
+#props-content input, #props-content textarea, #props-content select {
+  width: 100%; margin-top: 3px; background: #2b2b2b; border: 1px solid #545454;
+  color: #eee; border-radius: 3px; padding: 4px;
+}
+#props-content button {
+  margin-top: 10px; width: 100%; padding: 6px; background: #b02525; border: none;
+  color: #fff; border-radius: 3px; cursor: pointer;
+}
+
+/* ---------- Annotation elements ---------- */
+.annot {
+  position: absolute;
+  cursor: move;
+  border: 1px dashed transparent;
+}
+.annot.selected { border-color: #1473e6; }
+.annot-text {
+  white-space: pre-wrap;
+  min-width: 20px;
+  min-height: 1em;
+  padding: 2px;
+  line-height: 1.2;
+  outline: none;
+}
+.annot-image img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.annot-rect { background: transparent; }
+.resize-handle {
+  position: absolute;
+  width: 10px; height: 10px;
+  background: #1473e6;
+  right: -5px; bottom: -5px;
+  cursor: nwse-resize;
+  border-radius: 2px;
+}
+
+/* ---------- Status bar ---------- */
+#statusbar {
+  background: #2b2b2b;
+  border-top: 1px solid #1a1a1a;
+  color: #aaa;
+  font-size: 11px;
+  padding: 4px 12px;
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #2b2b2b; }
+::-webkit-scrollbar-thumb { background: #5a5a5a; border-radius: 6px; }

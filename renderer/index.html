@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PDF Editor</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="toolbar">
+      <div class="tb-group">
+        <button id="btn-open" title="Open (Ctrl+O)">📂 Open</button>
+        <button id="btn-save" title="Save (Ctrl+S)">💾 Save</button>
+        <button id="btn-saveas" title="Save As (Ctrl+Shift+S)">Save As</button>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group">
+        <button id="tool-select" class="tool-btn active" data-tool="select" title="Select / Move">↖ Select</button>
+        <button id="tool-text" class="tool-btn" data-tool="text" title="Add Text">🅣 Text</button>
+        <button id="tool-image" class="tool-btn" data-tool="image" title="Add Image">🖼 Image</button>
+        <button id="tool-draw" class="tool-btn" data-tool="draw" title="Freehand Draw">✏ Draw</button>
+        <button id="tool-highlight" class="tool-btn" data-tool="highlight" title="Highlight">🖊 Highlight</button>
+        <button id="tool-rect" class="tool-btn" data-tool="rect" title="Rectangle">▭ Shape</button>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group" id="style-controls">
+        <input type="color" id="style-color" value="#e03131" title="Color">
+        <input type="range" id="style-size" min="1" max="48" value="14" title="Size / Thickness">
+        <span id="style-size-label">14</span>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group">
+        <button id="btn-rotate-left" title="Rotate Left">⟲</button>
+        <button id="btn-rotate-right" title="Rotate Right">⟳</button>
+        <button id="btn-delete-page" title="Delete Page">🗑 Page</button>
+        <button id="btn-add-page" title="Add Blank Page">➕ Page</button>
+        <button id="btn-insert-pdf" title="Insert PDF">⇱ Insert PDF</button>
+      </div>
+      <div class="tb-sep"></div>
+      <div class="tb-group">
+        <button id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+        <button id="btn-redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-group">
+        <button id="btn-zoom-out" title="Zoom Out">−</button>
+        <span id="zoom-label">100%</span>
+        <button id="btn-zoom-in" title="Zoom In">+</button>
+      </div>
+    </div>
+
+    <div id="main-area">
+      <div id="sidebar">
+        <div id="thumb-list"></div>
+      </div>
+      <div id="viewer-wrap">
+        <div id="empty-state">
+          <div class="empty-icon">📄</div>
+          <div>Open a PDF to get started</div>
+          <button id="btn-open-empty">Open PDF</button>
+        </div>
+        <div id="viewer"></div>
+      </div>
+      <div id="props-panel" class="hidden">
+        <h3>Properties</h3>
+        <div id="props-content"></div>
+      </div>
+    </div>
+
+    <div id="statusbar">
+      <span id="status-page">No document</span>
+      <span id="status-tool">Tool: Select</span>
+      <span id="status-msg"></span>
+    </div>
+  </div>
+
+  <input type="file" id="file-input" accept="application/pdf" style="display:none">
+  <input type="file" id="image-input" accept="image/png,image/jpeg" style="display:none">
+
+  <script src="../vendor/pdfjs/pdf.min.js"></script>
+  <script src="../vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
